@@ -44,7 +44,7 @@
 
 ### C. Calendario, Multas y Excepciones
 * **Periodo normal de cobro:** Del **25 a fin de mes**.
-* **Inicio y cálculo de multa:** A partir del **1 del mes siguiente**, suma **`10 Bs` por día de retraso**, con un **tope máximo de `70 Bs` por cada mes adeudado** (se calcula mes por mes).
+* **Inicio y cálculo de multa:** A partir del **1 del mes siguiente**, suma **`10 Bs` por día de retraso**, con un **tope máximo efectivo igual al menor valor entre la mensualidad del cobro (sin multa) y `70 Bs`** por cada mes adeudado (`Math.min(mensualidad, 70)` — ej. puesto cerrado `55 Bs` → máx. `55 Bs`; ambulante `50 Bs` → máx. `50 Bs`; abierto `70 Bs` o tarifador `> 70 Bs` → máx. `70 Bs`; se calcula mes por mes).
 * **Exención por pago mínimo:** Si el socio abonó al menos **`35 Bs`** (monto configurable) antes del vencimiento, **no genera multa**.
 * **Excepciones controladas:**
   * **Prórroga rápida:** Botón para que el tesorero extienda el vencimiento hasta **2 días** sin generar multa.
@@ -156,7 +156,7 @@
 
 1. **Fase 1 – Base, Arranque y Conexión:** Inicializar React + Vite + Tailwind + PWA, configurar Supabase, crear todas las tablas SQL con políticas RLS, pantalla de **Configuración de Tarifas** y pantalla de **Saldos Iniciales**.
 2. **Fase 2 – Padrón, Puestos Agrupados y Tarifadores:** Formulario ágil para cargar los 80 socios y sus unidades de cobro (fijos, variables y puestos agrupados bajo un mismo tarifador) con edición rápida mensual.
-3. **Fase 3 – Puente Google Drive + Cobros Mensuales (Celular):** Desplegar Google Apps Script para subida de fotos comprimidas; crear flujo mensual (factura de luz, lecturas + foto de tarifador, regla `0 kWh = 55 Bs`, redondeo hacia arriba, multas con tope `70 Bs` y exención `≥ 35 Bs`, prórroga de 2 días, pagos parciales con imputación manual, N° talonario físico, recibo WhatsApp y anulaciones con motivo).
+3. **Fase 3 – Puente Google Drive + Cobros Mensuales (Celular):** Desplegar Google Apps Script para subida de fotos comprimidas; crear flujo mensual (factura de luz, lecturas + foto de tarifador, regla `0 kWh = 55 Bs`, redondeo hacia arriba, multas con tope `min(mensualidad, 70 Bs)` y exención `≥ 35 Bs`, prórroga de 2 días, pagos parciales con imputación manual, N° talonario físico, recibo WhatsApp y anulaciones con motivo).
 4. **Fase 4 – Afiliaciones, Egresos y Movimientos Internos:** Módulo de afiliaciones (`1.500 Bs`), registro de egresos en las 2 cajas con foto a Drive, y registro de movimientos `QR ↔ Efectivo` y préstamos/reposiciones.
 5. **Fase 5 – Dashboard Laptop y Rendición de Cuentas (3-4 meses):** Panel de arqueo (`Efectivo` vs. `QR` por caja), consolidado por rango de meses en PDF imprimible y Excel con enlaces a Drive, bloqueo *"Rendido en Asamblea"* y botón de respaldo manual completo.
 6. **Fase 6 – Seguridad, Roles y Bitácora:** Activación de usuarios `directiva` (solo lectura), Edge Function para capturar IP/dispositivo, sesión única, alertas en rojo de cuentas compartidas y panel privado de Bitácora para el `admin`.

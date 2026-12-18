@@ -339,6 +339,9 @@ export default function TarifasModal({ isOpen, onClose, onUpdated }) {
                   onChange={(e) => setMultaTopeMensual(e.target.value)}
                   className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg font-bold"
                 />
+                <p className="text-[10px] text-slate-500 mt-1 leading-tight">
+                  Tope efectivo = menor entre mensualidad y {multaTopeMensual || 70} Bs (ej. 55 Bs cerrado → máx. 55 Bs; 50 Bs ambulante → máx. 50 Bs; ≥ 70 Bs → máx. 70 Bs).
+                </p>
               </div>
 
               <div>

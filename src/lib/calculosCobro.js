@@ -48,6 +48,7 @@ export function calcularMultaMora({
   pagosActivos = [],
   tarifas = {},
   fechaActual = new Date(),
+  montoMensualidad = null,
 }) {
   const multaDiaria = parseFloat(tarifas.multa_diaria) || 10
   const multaTope = parseFloat(tarifas.multa_tope_mensual) || 70
@@ -93,7 +94,12 @@ export function calcularMultaMora({
 
   const diffMs = fechaActual.getTime() - fechaVencimiento.getTime()
   const diasRetraso = Math.max(1, Math.floor(diffMs / (1000 * 60 * 60 * 24)))
-  const multaCalculada = Math.min(diasRetraso * multaDiaria, multaTope)
+  const mensualidadNum = montoMensualidad != null ? parseFloat(montoMensualidad) : null
+  const topeEfectivo =
+    mensualidadNum != null && Number.isFinite(mensualidadNum) && mensualidadNum >= 0
+      ? round2(Math.min(mensualidadNum, multaTope))
+      : multaTope
+  const multaCalculada = Math.min(diasRetraso * multaDiaria, topeEfectivo)
 
   return {
     diasRetraso,
@@ -276,6 +282,7 @@ export function calcularDesgloseCobro({
     pagosActivos,
     tarifas,
     fechaActual,
+    montoMensualidad: subtotalRubros,
   })
 
   const manualPerdon = parseFloat(multaPerdonada) || 0

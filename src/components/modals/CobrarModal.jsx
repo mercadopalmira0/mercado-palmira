@@ -92,6 +92,7 @@ export default function CobrarModal({
       fechaPagoEspecial: cobro.unidades_cobro?.socios?.fecha_pago_especial || null,
       pagosActivos: pagosSimulados,
       tarifas,
+      montoMensualidad: subtotalSinMulta,
     })
 
     // Caso adicional: si cambia la fecha a dentro de plazo pero aún no modificó el monto (o es pago parcial menor al mínimo cuando la cuota base < 35)
